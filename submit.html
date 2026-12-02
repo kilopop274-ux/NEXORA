@@ -146,6 +146,7 @@ function showMessage(text, color = "#dfbd78") {
   message.style.color = color;
 }
 
+
 // CHECK WHETHER THE USER IS LOGGED IN
 async function checkLogin() {
   const { data, error } = await client.auth.getUser();
@@ -157,6 +158,11 @@ async function checkLogin() {
       "#ff8080"
     );
     return false;
+  }
+
+  form.hidden = false;
+  return true;
+}
   }
 
   return data.user;
