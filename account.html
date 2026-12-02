@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -96,6 +97,10 @@
       text-align: center;
       overflow-wrap: break-word;
     }
+
+    #forgotPassword {
+      color: #d6b36a;
+    }
   </style>
 </head>
 
@@ -131,15 +136,31 @@
       <button class="secondary" id="loginBtn">
         Log In
       </button>
+
       <p>
-  <a href="#" id="forgotPassword">Forgot Password?</a>
-</p>
+        <a href="#" id="forgotPassword">Forgot Password?</a>
+      </p>
     </div>
 
     <div id="accountInfo" hidden>
       <p id="userEmail"></p>
+
       <button class="secondary" id="logoutBtn">
         Log Out
+      </button>
+    </div>
+
+    <div id="resetForm" hidden>
+      <p>Choose your new password.</p>
+
+      <input
+        type="password"
+        id="newPassword"
+        placeholder="New password"
+      >
+
+      <button class="primary" id="updatePasswordBtn">
+        Update Password
       </button>
     </div>
 
@@ -151,8 +172,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
-    // REPLACE THESE TWO VALUES WITH YOUR SUPABASE DETAILS
-   const SUPABASE_URL = "https://pinavuqlsojjcjlzqpki.supabase.co";
+    // SUPABASE CONNECTION
+    const SUPABASE_URL = "https://pinavuqlsojjcjlzqpki.supabase.co";
     const SUPABASE_KEY = "sb_publishable_Yb3ECpWEqzZRAJFlAUYP5Q_MqBMooOj";
 
     const client = window.supabase.createClient(
@@ -160,28 +181,35 @@
       SUPABASE_KEY
     );
 
+    // PAGE ELEMENTS
     const message = document.getElementById("message");
     const authForms = document.getElementById("authForms");
     const accountInfo = document.getElementById("accountInfo");
     const userEmail = document.getElementById("userEmail");
+    const resetForm = document.getElementById("resetForm");
 
+    // MESSAGE FUNCTION
     function showMessage(text, color = "#d6b36a") {
       message.textContent = text;
       message.style.color = color;
     }
 
+    // SHOW LOGGED-IN ACCOUNT
     function showLoggedInUser(user) {
       authForms.hidden = true;
       accountInfo.hidden = false;
+      resetForm.hidden = true;
       userEmail.textContent = "Logged in as: " + user.email;
     }
 
+    // SHOW LOGGED-OUT PAGE
     function showLoggedOut() {
       authForms.hidden = false;
       accountInfo.hidden = true;
       userEmail.textContent = "";
     }
 
+    // CREATE ACCOUNT
     document.getElementById("signupBtn").addEventListener("click", async () => {
       const name = document.getElementById("displayName").value.trim();
       const email = document.getElementById("email").value.trim();
@@ -209,65 +237,68 @@
         return;
       }
 
-      if (data.user && !data.session) {
-        showMessage("Account created! Check your email for confirmation.");
-      } else if (data.user) {
+      if (data.session) {
         showLoggedInUser(data.user);
         showMessage("Account created successfully!");
+      } else {
+        showMessage("Account created! Check your email for confirmation.");
       }
     });
 
- document.getElementById("loginBtn").addEventListener("click", async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+    // LOG IN
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
 
-  if (!email || !password) {
-    showMessage("Enter your email and password.", "#ff8080");
-    return;
-  }
+      if (!email || !password) {
+        showMessage("Enter your email and password.", "#ff8080");
+        return;
+      }
 
-  showMessage("Logging in...");
+      showMessage("Logging in...");
 
-  const { data, error } = await client.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
+      const { data, error } = await client.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
 
-  if (error) {
-    showMessage(error.message, "#ff8080");
-    return;
-  }
+      if (error) {
+        showMessage(error.message, "#ff8080");
+        return;
+      }
 
-  showLoggedInUser(data.user);
-  showMessage("Welcome back!");
-});
+      showLoggedInUser(data.user);
+      showMessage("Welcome back!");
+    });
 
-document.getElementById("forgotPassword").addEventListener("click", async (event) => {
-  event.preventDefault();
+    // FORGOT PASSWORD
+    document.getElementById("forgotPassword").addEventListener("click", async (event) => {
+      event.preventDefault();
 
-  const email = document.getElementById("email").value.trim();
+      const email = document.getElementById("email").value.trim();
 
-  if (!email) {
-    showMessage("Enter your email address first.", "#ff8080");
-    return;
-  }
+      if (!email) {
+        showMessage("Enter your email address first.", "#ff8080");
+        return;
+      }
 
-  showMessage("Sending recovery email...");
+      showMessage("Sending recovery email...");
 
-  const { error } = await client.auth.resetPasswordForEmail(email, {
-    redirectTo: "https://kilopop274-ux.github.io/NEXORA/account.html"
-  });
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://kilopop274-ux.github.io/NEXORA/account.html"
+      });
 
-  if (error) {
-    showMessage(error.message, "#ff8080");
-    return;
-  }
+      if (error) {
+        showMessage(error.message, "#ff8080");
+        return;
+      }
 
-  showMessage("Password recovery email sent!");
-}); document.getElementById("logoutBtn").addEventListener("click", async () => {
-   
-   document.getElementById("logoutBtn").addEventListener("click", async () => {
-       const { error } = await client.auth.signOut();
+      showMessage("Recovery email requested. Check your inbox.");
+    });
+
+    // LOG OUT
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      const { error } = await client.auth.signOut();
 
       if (error) {
         showMessage(error.message, "#ff8080");
@@ -277,32 +308,50 @@ document.getElementById("forgotPassword").addEventListener("click", async (event
       showLoggedOut();
       showMessage("You have logged out.");
     });
-    document.getElementById("forgotPassword").addEventListener("click", async (event) => {
-  event.preventDefault();
 
-  const email = document.getElementById("email").value.trim();
+    // UPDATE PASSWORD AFTER RECOVERY
+    document.getElementById("updatePasswordBtn").addEventListener("click", async () => {
+      const newPassword = document.getElementById("newPassword").value;
 
-  if (!email) {
-    showMessage("Enter your email address first.", "#ff8080");
-    return;
-  }
+      if (!newPassword || newPassword.length < 6) {
+        showMessage("Enter a password with at least 6 characters.", "#ff8080");
+        return;
+      }
 
-  showMessage("Sending recovery email...");
+      showMessage("Updating password...");
 
-  const { error } = await client.auth.resetPasswordForEmail(email, {
-    redirectTo: "https://kilopop274-ux.github.io/NEXORA/account.html"
-    document.getElementById("forgotPassword").addEventListener("click", async (event) => {
-  event.preventDefault();
+      const { error } = await client.auth.updateUser({
+        password: newPassword
+      });
 
-  const email = document.getElementById("email").value.trim();
+      if (error) {
+        showMessage(error.message, "#ff8080");
+        return;
+      }
 
-  if (!email) {
-    showMessage("Enter your email address first.", "#ff8080");
-    return;
-  }
+      resetForm.hidden = true;
+      showLoggedOut();
+      showMessage("Password updated! You can now log in.");
+    });
 
-  showMessage("Sending recovery email...");
+    // HANDLE AUTHENTICATION AND PASSWORD RECOVERY
+    client.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") {
+        authForms.hidden = true;
+        accountInfo.hidden = true;
+        resetForm.hidden = false;
+        showMessage("Enter your new password.");
+        return;
+      }
 
-  const { error } = await client.auth.resetPasswordForEmail(email, {
-    redirectTo: "https://kilopop274-ux.github.io/NEXORA/account.html"
-  });
+      if (session && session.user) {
+        showLoggedInUser(session.user);
+      } else {
+        showLoggedOut();
+      }
+    });
+
+  </script>
+
+</body>
+</html>
