@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VERVEQUILL | Publications</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#10121a;
+  color:#f4f2ed;
+  line-height:1.6;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 8%;
+  background:#10121a;
+  border-bottom:1px solid #292b35;
+}
+
+.logo{
+  color:#dfbd78;
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:4px;
+}
+
+nav a{
+  color:#eee;
+  text-decoration:none;
+  margin-left:22px;
+  font-size:14px;
+}
+
+nav a:hover{
+  color:#dfbd78;
+}
+
+.hero{
+  padding:85px 8%;
+  text-align:center;
+  background:#151722;
+}
+
+.hero small{
+  color:#dfbd78;
+  letter-spacing:3px;
+}
+
+.hero h1{
+  font-size:clamp(35px,5vw,55px);
+  margin:18px 0;
+}
+
+.hero p{
+  color:#b9bbc5;
+  max-width:650px;
+  margin:auto;
+}
+
+section{
+  padding:65px 8%;
+}
+
+.section-title{
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.intro{
+  color:#aeb0bb;
+  margin-bottom:30px;
+}
+
+.publications{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:22px;
+}
+
+.publication{
+  background:#191c27;
+  border:1px solid #303341;
+  border-radius:8px;
+  padding:25px;
+}
+
+.cover{
+  height:230px;
+  background:linear-gradient(145deg,#202b40,#10121a);
+  border:1px solid #444653;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+.cover span{
+  color:#dfbd78;
+  letter-spacing:3px;
+  font-size:13px;
+}
+
+.cover h3{
+  margin:15px 0;
+  font-size:23px;
+}
+
+.publication h3{
+  color:#dfbd78;
+  margin-bottom:10px;
+}
+
+.publication p{
+  color:#b9bbc5;
+  font-size:14px;
+}
+
+.price{
+  color:#dfbd78;
+  margin-top:15px;
+  font-weight:bold;
+}
+
+.status{
+  display:inline-block;
+  margin-top:15px;
+  padding:6px 12px;
+  background:#292b35;
+  color:#dfbd78;
+  border-radius:20px;
+  font-size:12px;
+}
+
+.info{
+  background:#151722;
+}
+
+.info p{
+  color:#b9bbc5;
+  max-width:750px;
+  margin-top:15px;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  padding:12px 24px;
+  background:#dfbd78;
+  color:#10121a;
+  text-decoration:none;
+  border-radius:4px;
+  font-weight:bold;
+}
+
+footer{
+  padding:30px 8%;
+  text-align:center;
+  color:#858895;
+  border-top:1px solid #292b35;
+  font-size:13px;
+}
+
+@media(max-width:600px){
+  header{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  nav a{
+    margin:0 7px;
+  }
+
+  section{
+    padding:50px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VERVEQUILL</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#publications">Publications</a>
+    <a href="#about">About</a>
+    <a href="account.html">Account</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <small>THE VERVEQUILL PUBLISHING HOUSE</small>
+
+  <h1>Explore Our Publications</h1>
+
+  <p>
+    Discover poetry, short stories, essays and creative
+    works from voices across the world.
+    Welcome to the VERVEQUILL Publications Store.
+  </p>
+</section>
+
+<section id="publications">
+
+  <h2 class="section-title">Our Publications</h2>
+
+  <p class="intro">
+    Explore our planned literary collections and special editions.
+  </p>
+
+  <div class="publications">
+
+    <article class="publication">
+
+      <div class="cover">
+        <span>VERVEQUILL</span>
+        <h3>The First Edition</h3>
+        <span>LITERARY JOURNAL</span>
+      </div>
+
+      <h3>The First Edition</h3>
+
+      <p>
+        A collection of poetry, short stories,
+        essays and creative articles from
+        emerging and established voices.
+      </p>
+
+      <div class="price">Price: To be announced</div>
+
+      <span class="status">Coming Soon</span>
+
+    </article>
+
+    <article class="publication">
+
+      <div class="cover">
+        <span>VERVEQUILL</span>
+        <h3>Voices in Verse</h3>
+        <span>POETRY COLLECTION</span>
+      </div>
+
+      <h3>Poetry Collections</h3>
+
+      <p>
+        Explore original poems, different
+        perspectives, emotions and creative
+        expressions from writers worldwide.
+      </p>
+
+      <div class="price">Price: To be announced</div>
+
+      <span class="status">Coming Soon</span>
+
+    </article>
+
+    <article class="publication">
+
+      <div class="cover">
+        <span>VERVEQUILL</span>
+        <h3>Stories Without Borders</h3>
+        <span>SHORT STORIES</span>
+      </div>
+
+      <h3>Short Story Collections</h3>
+
+      <p>
+        Discover imaginative stories,
+        memorable characters and literary
+        experiences from different writers.
+      </p>
+
+      <div class="price">Price: To be announced</div>
+
+      <span class="status">Coming Soon</span>
+
+    </article>
+
+    <article class="publication">
+
+      <div class="cover">
+        <span>VERVEQUILL</span>
+        <h3>Many Voices, One World</h3>
+        <span>SPECIAL ANTHOLOGY</span>
+      </div>
+
+      <h3>Special Anthologies</h3>
+
+      <p>
+        Collaborative literary collections
+        bringing together different writers,
+        styles, cultures and perspectives.
+      </p>
+
+      <div class="price">Price: To be announced</div>
+
+      <span class="status">Coming Soon</span>
+
+    </article>
+
+  </div>
+
+</section>
+
+<section class="info" id="about">
+
+  <h2 class="section-title">About Our Publications</h2>
+
+  <p>
+    VERVEQUILL is committed to creating opportunities
+    for writers to share their work and for readers
+    to discover meaningful literary content.
+  </p>
+
+  <p>
+    Our publications will celebrate poetry,
+    storytelling, creativity and knowledge
+    without geographical boundaries.
+  </p>
+
+  <a href="index.html" class="btn">
+    Return to VERVEQUILL
+  </a>
+
+</section>
+
+</main>
+
+<footer>
+  © 2026 VERVEQUILL. All rights reserved.
+  <p>Where voices find expression.</p>
+</footer>
+
+</body>
+</html>
