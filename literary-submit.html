@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERVEQUILL | Literary Submissions</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #10121a;
+    color: #f4f2ed;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    padding: 24px 8%;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    color: #c9a45c;
+    letter-spacing: 3px;
+    font-size: 25px;
+}
+
+nav a {
+    color: #f4f2ed;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #c9a45c;
+}
+
+.container {
+    max-width: 850px;
+    margin: 55px auto;
+    padding: 0 22px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.intro h2 {
+    color: #c9a45c;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: #bbb;
+    line-height: 1.7;
+}
+
+form {
+    background: #191c27;
+    border: 1px solid #39332a;
+    padding: 35px;
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    color: #c9a45c;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 24px;
+    background: #10121a;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 260px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 1px solid #c9a45c;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #c9a45c;
+    color: #10121a;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #dfbd79;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.notice {
+    background: #222431;
+    padding: 17px;
+    border-left: 3px solid #c9a45c;
+    margin-bottom: 25px;
+    color: #ccc;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+#message {
+    margin-top: 20px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    border-top: 1px solid #333;
+    margin-top: 60px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    form {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>VERVEQUILL</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="publications.html">Publications</a>
+        <a href="account.html">Account</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <h2>Literary Submissions</h2>
+        <p>
+            The First Edition welcomes original creative work
+            from writers around the world.
+        </p>
+        <p><em>Where voices find expression.</em></p>
+    </section>
+
+    <form id="submissionForm">
+
+        <div class="notice">
+            Submissions are completely free. All work is reviewed
+            by the VERVEQUILL editorial team. Submission does not
+            guarantee publication. You retain copyright of your work.
+        </div>
+
+        <label for="author">Author's Name</label>
+        <input
+            type="text"
+            id="author"
+            maxlength="120"
+            placeholder="Your name or pen name"
+            required
+        >
+
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            maxlength="254"
+            placeholder="Your email address"
+            required
+        >
+
+        <label for="category">Submission Category</label>
+        <select id="category" required>
+            <option value="">Choose a category</option>
+            <option value="Poetry">Poetry</option>
+            <option value="Short Stories">Short Stories</option>
+            <option value="Essays & Reflections">Essays & Reflections</option>
+            <option value="Creative Expressions">Creative Expressions</option>
+            <option value="Literary Perspectives">Literary Perspectives</option>
+        </select>
+
+        <label for="title">Title of Your Work</label>
+        <input
+            type="text"
+            id="title"
+            maxlength="200"
+            placeholder="Enter your work's title"
+            required
+        >
+
+        <label for="manuscript">Your Manuscript</label>
+        <textarea
+            id="manuscript"
+            maxlength="50000"
+            placeholder="Write or paste your original work here..."
+            required
+        ></textarea>
+
+        <div class="notice">
+            By submitting, you confirm that this is your original
+            work and that you have read the VERVEQUILL submission
+            guidelines. Authors retain copyright. Accepted work
+            may be published under the journal's agreed publication
+            permission.
+        </div>
+
+        <button type="submit" id="submitButton">
+            Submit Your Work
+        </button>
+
+        <p id="message"></p>
+
+    </form>
+
+</main>
+
+<footer>
+    © 2026 VERVEQUILL. Where voices find expression.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://pinavuqlsojjcjlzqpki.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_Yb3ECpWEqzZRAJFlAUYP5Q_MqBMooOj";
+
+const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const form = document.getElementById("submissionForm");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    message.textContent = "";
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    const submission = {
+        author_name: document.getElementById("author").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        category: document.getElementById("category").value,
+        title: document.getElementById("title").value.trim(),
+        manuscript: document.getElementById("manuscript").value.trim()
+    };
+
+    try {
+        const { error } = await client
+            .from("literary_submissions")
+            .insert([submission]);
+
+        if (error) {
+            throw error;
+        }
+
+        message.style.color = "#c9a45c";
+        message.textContent =
+            "Your work has been submitted successfully! Thank you for sharing your voice with VERVEQUILL.";
+
+        form.reset();
+
+    } catch (error) {
+        console.error(error);
+
+        message.style.color = "#ff9999";
+        message.textContent =
+            "We could not submit your work. Please try again. If the problem continues, contact VERVEQUILL.";
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Your Work";
+    }
+});
+</script>
+
+</body>
+</html>
