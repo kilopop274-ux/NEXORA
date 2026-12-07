@@ -1,4 +1,198 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Submit an Article</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #10121a;
+  color: #f4f2ed;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  padding: 30px 16px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+header h1 {
+  color: #dfbd78;
+  font-size: 32px;
+  letter-spacing: 4px;
+}
+
+header p {
+  color: #aaa;
+  margin-top: 8px;
+}
+
+.container {
+  max-width: 720px;
+  margin: auto;
+  background: #191c27;
+  padding: 30px;
+  border: 1px solid #303342;
+  border-radius: 12px;
+}
+
+h2 {
+  color: #dfbd78;
+  margin-bottom: 12px;
+}
+
+.intro {
+  color: #aaa;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #e6dfd0;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  background: #10121a;
+  color: white;
+  border: 1px solid #414454;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: #dfbd78;
+  color: #10121a;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#message {
+  margin-top: 18px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  color: #dfbd78;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  margin-top: 35px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NEXORA</h1>
+  <p>Where ideas become expressions.</p>
+</header>
+
+<div class="container">
+
+  <h2>Submit Your Article</h2>
+
+  <p class="intro">
+    Share your knowledge, creativity and ideas with the NEXORA community.
+    Your article will be reviewed by our editorial team before publication.
+  </p>
+
+  <p id="message">Checking your account...</p>
+
+  <form id="articleForm" hidden>
+
+    <label for="title">Article Title</label>
+    <input
+      type="text"
+      id="title"
+      maxlength="200"
+      placeholder="Enter your article title"
+      required
+    >
+
+    <label for="category">Category</label>
+    <select id="category" required>
+      <option value="">Choose a category</option>
+      <option value="Technology">Technology</option>
+      <option value="Business">Business</option>
+      <option value="Creativity">Creativity</option>
+      <option value="Knowledge">Knowledge</option>
+      <option value="Lifestyle">Lifestyle</option>
+    </select>
+
+    <label for="excerpt">Short Description</label>
+    <textarea
+      id="excerpt"
+      placeholder="Write a short description of your article"
+      required
+    ></textarea>
+
+    <label for="content">Article Content</label>
+    <textarea
+      id="content"
+      style="min-height: 300px"
+      placeholder="Write your complete article here..."
+      required
+    ></textarea>
+
+    <button type="submit" id="submitBtn">
+      Submit for Review
+    </button>
+
+  </form>
+
+  <a class="back" href="index.html">Back to Homepage</a>
+
+</div>
+
+<footer>
+  © 2026 NEXORA. All rights reserved.
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -7,7 +201,14 @@ const SUPABASE_KEY = "sb_publishable_Yb3ECpWEqzZRAJFlAUYP5Q_MqBMooOj";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
 );
 
 const form = document.getElementById("articleForm");
@@ -20,20 +221,19 @@ function showMessage(text, color = "#dfbd78") {
 }
 
 async function checkLogin() {
-  const { data: { session }, error } =
-    await client.auth.getSession();
+  const { data, error } = await client.auth.getSession();
 
-  if (error || !session) {
+  if (error || !data.session) {
     form.hidden = true;
     showMessage(
       "Please log in to your NEXORA account before submitting an article.",
       "#ff8080"
     );
-    return false;
+    return;
   }
 
   form.hidden = false;
-  return true;
+  showMessage("You are logged in. You can submit your article now.");
 }
 
 form.addEventListener("submit", async function(event) {
@@ -43,10 +243,9 @@ form.addEventListener("submit", async function(event) {
   submitBtn.textContent = "Submitting...";
 
   try {
-    const { data: { user }, error: userError } =
-      await client.auth.getUser();
+    const { data, error: userError } = await client.auth.getUser();
 
-    if (userError || !user) {
+    if (userError || !data.user) {
       showMessage(
         "Your session has expired. Please log in again.",
         "#ff8080"
@@ -55,7 +254,7 @@ form.addEventListener("submit", async function(event) {
     }
 
     const article = {
-      author_id: user.id,
+      author_id: data.user.id,
       title: document.getElementById("title").value.trim(),
       excerpt: document.getElementById("excerpt").value.trim(),
       content: document.getElementById("content").value.trim(),
@@ -103,3 +302,6 @@ form.addEventListener("submit", async function(event) {
 
 checkLogin();
 </script>
+
+</body>
+</html>
