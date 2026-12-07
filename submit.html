@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA | Submit an Article</title>
+<title>VERVEQUILL | Submit an Article</title>
 
 <style>
 * {
@@ -14,8 +14,8 @@
 }
 
 body {
-  background: #10121a;
-  color: #f4f2ed;
+  background: #071426;
+  color: #f4f7ff;
   font-family: Arial, sans-serif;
   min-height: 100vh;
   padding: 30px 16px;
@@ -27,32 +27,62 @@ header {
 }
 
 header h1 {
-  color: #dfbd78;
-  font-size: 32px;
-  letter-spacing: 4px;
+  color: #a9dcff;
+  font-size: 34px;
+  letter-spacing: 5px;
+  text-shadow: 0 0 15px rgba(100, 181, 246, 0.35);
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8bcfff;
+  box-shadow: 0 0 9px #69baff;
+}
+
+.dots span:nth-child(2),
+.dots span:nth-child(4) {
+  width: 7px;
+  height: 7px;
+  background: #477fc2;
+}
+
+.dots span:nth-child(3) {
+  width: 4px;
+  height: 4px;
+  background: #d5efff;
 }
 
 header p {
-  color: #aaa;
-  margin-top: 8px;
+  color: #a8bfd5;
+  margin-top: 10px;
 }
 
 .container {
   max-width: 720px;
   margin: auto;
-  background: #191c27;
+  background: #10233d;
   padding: 30px;
-  border: 1px solid #303342;
+  border: 1px solid #25496e;
   border-radius: 12px;
 }
 
 h2 {
-  color: #dfbd78;
+  color: #a9dcff;
   margin-bottom: 12px;
 }
 
 .intro {
-  color: #aaa;
+  color: #b3c4d8;
   line-height: 1.6;
   margin-bottom: 25px;
 }
@@ -60,15 +90,15 @@ h2 {
 label {
   display: block;
   margin: 18px 0 8px;
-  color: #e6dfd0;
+  color: #d5eaff;
 }
 
 input, select, textarea {
   width: 100%;
   padding: 13px;
-  background: #10121a;
+  background: #08172a;
   color: white;
-  border: 1px solid #414454;
+  border: 1px solid #315477;
   border-radius: 6px;
   font-size: 15px;
 }
@@ -82,8 +112,8 @@ button {
   width: 100%;
   padding: 15px;
   margin-top: 25px;
-  background: #dfbd78;
-  color: #10121a;
+  background: #a9dcff;
+  color: #071426;
   border: none;
   border-radius: 6px;
   font-size: 16px;
@@ -96,6 +126,10 @@ button:disabled {
   cursor: not-allowed;
 }
 
+button:hover {
+  background: #c5e9ff;
+}
+
 #message {
   margin-top: 18px;
   line-height: 1.5;
@@ -106,13 +140,13 @@ button:disabled {
   display: block;
   text-align: center;
   margin-top: 25px;
-  color: #dfbd78;
+  color: #a9dcff;
   text-decoration: none;
 }
 
 footer {
   text-align: center;
-  color: #777;
+  color: #8199b4;
   margin-top: 35px;
   font-size: 13px;
 }
@@ -128,7 +162,16 @@ footer {
 <body>
 
 <header>
-  <h1>NEXORA</h1>
+  <h1>VERVEQUILL</h1>
+
+  <div class="dots">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
   <p>Where ideas become expressions.</p>
 </header>
 
@@ -137,7 +180,7 @@ footer {
   <h2>Submit Your Article</h2>
 
   <p class="intro">
-    Share your knowledge, creativity and ideas with the NEXORA community.
+    Share your knowledge, creativity and ideas with the VERVEQUILL community.
     Your article will be reviewed by our editorial team before publication.
   </p>
 
@@ -190,7 +233,7 @@ footer {
 </div>
 
 <footer>
-  © 2026 NEXORA. All rights reserved.
+  © 2026 VERVEQUILL. All rights reserved.
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -215,7 +258,7 @@ const form = document.getElementById("articleForm");
 const message = document.getElementById("message");
 const submitBtn = document.getElementById("submitBtn");
 
-function showMessage(text, color = "#dfbd78") {
+function showMessage(text, color = "#a9dcff") {
   message.textContent = text;
   message.style.color = color;
 }
@@ -226,7 +269,7 @@ async function checkLogin() {
   if (error || !data.session) {
     form.hidden = true;
     showMessage(
-      "Please log in to your NEXORA account before submitting an article.",
+      "Please log in to your VERVEQUILL account before submitting an article.",
       "#ff8080"
     );
     return;
