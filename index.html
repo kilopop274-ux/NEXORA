@@ -11,88 +11,103 @@
 html{scroll-behavior:smooth}
 body{
   font-family:Arial,sans-serif;
-  background:#10121a;
-  color:#f4f2ed;
+  background:#071426;
+  color:#eaf4ff;
   line-height:1.6;
 }
 header{
   display:flex;justify-content:space-between;align-items:center;
-  padding:22px 8%;border-bottom:1px solid #292b35;
-  background:#10121a;position:sticky;top:0;z-index:10;
+  padding:22px 8%;border-bottom:1px solid #25496e;
+  background:#071426;position:sticky;top:0;z-index:10;
 }
-.logo{font-size:27px;font-weight:bold;letter-spacing:4px;color:#dfbd78}
-nav a{color:#eee;text-decoration:none;margin-left:22px;font-size:14px}
-nav a:hover{color:#dfbd78}
+.logo{
+  font-size:27px;font-weight:bold;letter-spacing:4px;
+  color:#a9dcff;white-space:nowrap;
+}
+.logo .dot{
+  display:inline-block;width:5px;height:5px;
+  background:#70bfff;border-radius:50%;
+  margin:0 3px;vertical-align:middle;
+  box-shadow:0 0 8px #70bfff;
+}
+nav a{color:#dcecff;text-decoration:none;margin-left:22px;font-size:14px}
+nav a:hover{color:#70bfff}
 .hero{padding:100px 8% 85px;text-align:center}
-.hero small{color:#dfbd78;letter-spacing:3px}
-.hero h1{font-size:clamp(38px,6vw,68px);margin:20px 0}
-.hero p{max-width:650px;margin:auto;color:#b9bbc5;font-size:17px}
+.hero small{color:#70bfff;letter-spacing:3px}
+.hero h1{font-size:clamp(38px,6vw,68px);margin:20px 0;color:#eaf4ff}
+.hero p{max-width:650px;margin:auto;color:#b8cce0;font-size:17px}
 .btn{
  display:inline-block;margin-top:28px;padding:13px 25px;
- background:#dfbd78;color:#10121a;text-decoration:none;
+ background:#8dcaff;color:#071426;text-decoration:none;
  border-radius:4px;font-weight:bold;
 }
+.btn:hover{background:#b5e0ff}
 section{padding:65px 8%}
-.section-title{font-size:30px;margin-bottom:10px}
-.section-intro{color:#aeb0bb;margin-bottom:30px}
+.section-title{font-size:30px;margin-bottom:10px;color:#eaf4ff}
+.section-intro{color:#a9bfd6;margin-bottom:30px}
 .categories{
  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
  gap:15px;margin-top:28px
 }
 .category{
- background:#191c27;border:1px solid #303341;padding:23px;
- border-radius:8px;text-align:center;color:#dfbd78;
+ background:#10233d;border:1px solid #25496e;padding:23px;
+ border-radius:8px;text-align:center;color:#a9dcff;
  font-weight:bold
 }
-.category span{display:block;color:#aeb0bb;font-size:13px;font-weight:normal;margin-top:7px}
-.discover{background:#151722}
+.category span{display:block;color:#a9bfd6;font-size:13px;font-weight:normal;margin-top:7px}
+.discover{background:#0b1b30}
 .search{
  width:100%;max-width:600px;padding:15px;border-radius:5px;
- border:1px solid #444653;background:#20232f;color:white;
+ border:1px solid #365b80;background:#10233d;color:white;
  font-size:15px;margin:20px 0 25px
 }
+.search::placeholder{color:#9eb5cc}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
 .filters button{
- padding:10px 17px;background:#20232f;border:1px solid #444653;
- color:#eee;border-radius:20px;cursor:pointer
+ padding:10px 17px;background:#10233d;border:1px solid #365b80;
+ color:#eaf4ff;border-radius:20px;cursor:pointer
 }
 .filters button.active,.filters button:hover{
- background:#dfbd78;color:#10121a;border-color:#dfbd78
+ background:#8dcaff;color:#071426;border-color:#8dcaff
 }
 .articles{
  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
  gap:20px
 }
 .article{
- background:#20232f;border:1px solid #343746;border-radius:8px;
+ background:#10233d;border:1px solid #25496e;border-radius:8px;
  padding:24px;min-height:210px
 }
-.article small{color:#dfbd78;text-transform:uppercase;letter-spacing:1px}
-.article h3{margin:15px 0 10px;font-size:20px}
-.article p{color:#b9bbc5;font-size:14px}
-.article .coming{display:inline-block;margin-top:17px;color:#dfbd78;font-size:12px}
-.empty{color:#b9bbc5;padding:20px;display:none}
+.article small{color:#70bfff;text-transform:uppercase;letter-spacing:1px}
+.article h3{margin:15px 0 10px;font-size:20px;color:#eaf4ff}
+.article p{color:#b8cce0;font-size:14px}
+.article .coming{display:inline-block;margin-top:17px;color:#8dcaff;font-size:12px}
+.empty{color:#b8cce0;padding:20px;display:none}
 .about{max-width:800px}
-.about p{color:#b9bbc5;margin-top:15px}
+.about p{color:#b8cce0;margin-top:15px}
 .join{
- text-align:center;background:#191c27;padding:65px 8%
+ text-align:center;background:#10233d;padding:65px 8%
 }
 footer{
- padding:30px 8%;text-align:center;color:#858895;
- border-top:1px solid #292b35;font-size:13px
+ padding:30px 8%;text-align:center;color:#91a9c1;
+ border-top:1px solid #25496e;font-size:13px
 }
 @media(max-width:600px){
  header{padding:18px 5%;flex-direction:column;gap:12px}
  nav a{margin:0 8px}
  section{padding:50px 6%}
  .hero{padding:75px 6%}
+ .logo{font-size:24px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">VERVEQUILL</div>
+  <div class="logo">
+    <span class="dot"></span>VERVEQUILL<span class="dot"></span>
+    <span class="dot"></span>
+  </div>
   <nav>
     <a href="#home">Home</a>
     <a href="#discover">Discover</a>
