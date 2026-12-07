@@ -91,6 +91,7 @@ header span{
   cursor:pointer;
 }
 
+.nav-item:hover,
 .nav-item.active{
   background:#173453;
   color:#a9dcff;
@@ -157,14 +158,28 @@ h1{
 }
 
 .article h3{
-  font-size:16px;
+  font-size:17px;
   margin-bottom:8px;
+  color:#e4f3ff;
 }
 
 .article p{
   font-size:13px;
   color:#b3c4d8;
   line-height:1.6;
+  margin-bottom:7px;
+}
+
+.manuscript{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#071426;
+  padding:18px;
+  border-radius:6px;
+  margin-top:15px;
+  color:#e1eaf5;
+  line-height:1.7;
+  font-size:14px;
 }
 
 .status{
@@ -172,9 +187,46 @@ h1{
   padding:6px 10px;
   border-radius:20px;
   font-size:12px;
-  margin-top:12px;
+  margin:8px 0;
   background:#173453;
   color:#a9dcff;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.actions button,
+.refresh-btn{
+  border:0;
+  padding:10px 16px;
+  border-radius:5px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.approve{
+  background:#a9dcff;
+  color:#071426;
+}
+
+.reject{
+  background:#7d3946;
+  color:white;
+}
+
+.refresh-btn{
+  background:#173453;
+  color:#a9dcff;
+  margin-bottom:20px;
+}
+
+.actions button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
 }
 
 .empty{
@@ -189,6 +241,12 @@ h1{
   line-height:1.6;
   border-top:1px solid #315477;
   padding-top:20px;
+}
+
+.message{
+  color:#a9dcff;
+  margin:15px 0;
+  line-height:1.6;
 }
 
 @media(max-width:750px){
@@ -223,28 +281,23 @@ h1{
 <header>
   <div>
     <span class="logo">VERVEQUILL</span>
-
     <span class="dots">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span>
     </span>
   </div>
-
-  <span>Editorial Desk · Prototype</span>
+  <span>Editorial Desk · Literary Management</span>
 </header>
 
 <div class="layout">
 
 <aside class="sidebar">
   <h3>EDITORIAL</h3>
-  <div class="nav-item active">Overview</div>
-  <div class="nav-item">Pending submissions</div>
-  <div class="nav-item">Approved articles</div>
-  <div class="nav-item">Rejected articles</div>
-  <div class="nav-item">Editorial guidelines</div>
+  <div class="nav-item active" data-filter="all">Overview</div>
+  <div class="nav-item" data-filter="pending">Pending submissions</div>
+  <div class="nav-item" data-filter="approved">Approved submissions</div>
+  <div class="nav-item" data-filter="rejected">Rejected submissions</div>
+  <div class="nav-item" data-filter="guidelines">Editorial guidelines</div>
 </aside>
 
 <main class="main">
@@ -252,55 +305,297 @@ h1{
   <h1>Editorial Desk</h1>
 
   <p class="subtitle">
-    Review, organise and prepare contributions for VERVEQUILL.
+    Review, organise and prepare literary contributions for VERVEQUILL.
   </p>
 
-  <div class="stats">
+  <div id="accessMessage" class="message">
+    Checking editorial access...
+  </div>
 
-    <div class="stat">
-      <small>Pending</small>
-      <h2>0</h2>
+  <div id="dashboard" hidden>
+
+    <div class="stats">
+      <div class="stat">
+        <small>Pending</small>
+        <h2 id="pendingCount">0</h2>
+      </div>
+
+      <div class="stat">
+        <small>Approved</small>
+        <h2 id="approvedCount">0</h2>
+      </div>
+
+      <div class="stat">
+        <small>Rejected</small>
+        <h2 id="rejectedCount">0</h2>
+      </div>
     </div>
 
-    <div class="stat">
-      <small>Approved</small>
-      <h2>0</h2>
-    </div>
+    <button class="refresh-btn" id="refreshButton">
+      Refresh Submissions
+    </button>
 
-    <div class="stat">
-      <small>Rejected</small>
-      <h2>0</h2>
-    </div>
+    <p id="dashboardMessage" class="message"></p>
+
+    <section class="panel" id="submissionsPanel">
+      <h2 id="sectionTitle">All Literary Submissions</h2>
+      <div id="submissionsList">
+        <div class="empty">Loading submissions...</div>
+      </div>
+    </section>
+
+    <section class="panel" id="guidelinesPanel" hidden>
+      <h2>Editorial Guidelines</h2>
+      <p class="note">
+        Review submissions based on originality, creativity,
+        quality of writing, clarity and relevance to the
+        VERVEQUILL literary journal.
+
+        Writers retain copyright of their original work.
+        Accepted submissions require the agreed publication
+        permission before publication.
+      </p>
+    </section>
 
   </div>
 
-  <section class="panel">
-    <h2>Pending submissions</h2>
-    <div class="empty">No submissions to review yet.</div>
-  </section>
-
-  <section class="panel">
-    <h2>Recently approved</h2>
-    <div class="empty">Approved articles will appear here.</div>
-  </section>
-
-  <section class="panel">
-    <h2>Recently rejected</h2>
-    <div class="empty">Rejected articles will appear here.</div>
-  </section>
-
-  <section class="panel">
-    <h2>Editorial note</h2>
-
-    <p class="note">
-      This is a visual prototype. Article review, approval, rejection
-      and publication actions are not connected. Editorial access
-      requires server-side authorisation.
-    </p>
-  </section>
-
 </main>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://pinavuqlsojjcjlzqpki.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_Yb3ECpWEqzZRAJFlAUYP5Q_MqBMooOj";
+
+const EDITOR_UID = "984ce592-7784-41cc-bce7-17bbb5ced94f";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const accessMessage = document.getElementById("accessMessage");
+const dashboard = document.getElementById("dashboard");
+const submissionsList = document.getElementById("submissionsList");
+const dashboardMessage = document.getElementById("dashboardMessage");
+
+let submissions = [];
+let currentFilter = "all";
+
+function showMessage(message) {
+  dashboardMessage.textContent = message;
+}
+
+function updateCounts() {
+  document.getElementById("pendingCount").textContent =
+    submissions.filter(s => s.status === "pending").length;
+
+  document.getElementById("approvedCount").textContent =
+    submissions.filter(s => s.status === "approved").length;
+
+  document.getElementById("rejectedCount").textContent =
+    submissions.filter(s => s.status === "rejected").length;
+}
+
+function addText(parent, tag, value, className) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+
+  if (className) {
+    element.className = className;
+  }
+
+  parent.appendChild(element);
+  return element;
+}
+
+function displaySubmissions() {
+  submissionsList.replaceChildren();
+
+  let filtered = submissions;
+
+  if (currentFilter !== "all") {
+    filtered = submissions.filter(
+      item => item.status === currentFilter
+    );
+  }
+
+  document.getElementById("sectionTitle").textContent =
+    currentFilter === "all"
+      ? "All Literary Submissions"
+      : currentFilter.charAt(0).toUpperCase() +
+        currentFilter.slice(1) + " Submissions";
+
+  if (filtered.length === 0) {
+    addText(
+      submissionsList,
+      "p",
+      "No submissions in this section yet.",
+      "empty"
+    );
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "article";
+
+    addText(card, "h3", item.title);
+
+    addText(card, "p", "Author: " + item.author_name);
+    addText(card, "p", "Email: " + item.email);
+    addText(card, "p", "Category: " + item.category);
+
+    addText(
+      card,
+      "p",
+      "Submitted: " + new Date(item.created_at).toLocaleString()
+    );
+
+    addText(card, "span", item.status.toUpperCase(), "status");
+
+    addText(card, "p", "Manuscript:", "");
+    addText(card, "div", item.manuscript, "manuscript");
+
+    if (item.status === "pending") {
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const approveButton = document.createElement("button");
+      approveButton.className = "approve";
+      approveButton.textContent = "Approve";
+
+      approveButton.addEventListener("click", () => {
+        changeStatus(item.id, "approved");
+      });
+
+      const rejectButton = document.createElement("button");
+      rejectButton.className = "reject";
+      rejectButton.textContent = "Reject";
+
+      rejectButton.addEventListener("click", () => {
+        changeStatus(item.id, "rejected");
+      });
+
+      actions.append(approveButton, rejectButton);
+      card.appendChild(actions);
+    }
+
+    submissionsList.appendChild(card);
+  });
+}
+
+async function loadSubmissions() {
+  showMessage("Loading literary submissions...");
+
+  const { data, error } = await client
+    .from("literary_submissions")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    showMessage(
+      "Could not load submissions: " + error.message
+    );
+    return;
+  }
+
+  submissions = data || [];
+
+  updateCounts();
+  displaySubmissions();
+
+  showMessage("Submissions updated successfully.");
+}
+
+async function changeStatus(id, newStatus) {
+  const action = newStatus === "approved" ? "approve" : "reject";
+
+  if (!confirm("Are you sure you want to " + action + " this submission?")) {
+    return;
+  }
+
+  showMessage("Updating submission...");
+
+  const { error } = await client
+    .from("literary_submissions")
+    .update({ status: newStatus })
+    .eq("id", id);
+
+  if (error) {
+    console.error(error);
+    showMessage("Update failed: " + error.message);
+    return;
+  }
+
+  showMessage("Submission successfully " + newStatus + ".");
+  await loadSubmissions();
+}
+
+document.querySelectorAll(".nav-item").forEach(item => {
+  item.addEventListener("click", () => {
+    document.querySelectorAll(".nav-item").forEach(nav => {
+      nav.classList.remove("active");
+    });
+
+    item.classList.add("active");
+
+    const filter = item.dataset.filter;
+    currentFilter = filter;
+
+    document.getElementById("guidelinesPanel").hidden =
+      filter !== "guidelines";
+
+    document.getElementById("submissionsPanel").hidden =
+      filter === "guidelines";
+
+    if (filter !== "guidelines") {
+      displaySubmissions();
+    }
+  });
+});
+
+document.getElementById("refreshButton").addEventListener(
+  "click",
+  loadSubmissions
+);
+
+async function startDashboard() {
+  const { data, error } = await client.auth.getUser();
+
+  if (error || !data.user) {
+    accessMessage.textContent =
+      "Please log in to your VERVEQUILL editor account.";
+
+    const link = document.createElement("a");
+    link.href = "account.html";
+    link.textContent = "Go to login";
+    link.style.color = "#a9dcff";
+    link.style.display = "inline-block";
+    link.style.marginTop = "12px";
+
+    accessMessage.appendChild(document.createElement("br"));
+    accessMessage.appendChild(link);
+    return;
+  }
+
+  if (data.user.id !== EDITOR_UID) {
+    accessMessage.textContent =
+      "Access denied. This account is not authorised to use the Editorial Desk.";
+    return;
+  }
+
+  accessMessage.hidden = true;
+  dashboard.hidden = false;
+
+  await loadSubmissions();
+}
+
+startDashboard();
+</script>
 
 </body>
 </html>
